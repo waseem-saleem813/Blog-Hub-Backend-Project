@@ -1,0 +1,10 @@
+<%# Validation errors list. Controller se "errors" (express-validator ka errors.array()) bhejna hai. %>
+<% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+  <div class="alert alert-error">
+    <ul>
+      <% errors.forEach(function (err) { %>
+        <li><%= err.msg %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

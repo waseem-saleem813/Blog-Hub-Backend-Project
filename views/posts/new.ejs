@@ -1,0 +1,13 @@
+<%- include('../partials/header', { title: 'New Post' }) %>
+
+<section class="card">
+  <h1>Write a new post</h1>
+  <%- include('../partials/errors') %>
+  <%- include('_form', {
+        action: '/posts',
+        submitLabel: 'Publish',
+        values: (typeof old !== 'undefined' && old) ? old : {}
+  }) %>
+</section>
+
+<%- include('../partials/footer') %>

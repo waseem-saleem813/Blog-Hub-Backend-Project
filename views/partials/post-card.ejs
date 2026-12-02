@@ -1,0 +1,13 @@
+<%#
+  Needs: post.title, post.content, post.category, post.createdAt, post.author.username (populate)
+%>
+<article class="card post-card">
+  <span class="badge"><%= post.category %></span>
+  <h2><a href="/posts/<%= post._id %>"><%= post.title %></a></h2>
+  <p class="meta">
+    By <strong><%= post.author ? post.author.username : 'Unknown' %></strong>
+    &middot; <%= new Date(post.createdAt).toLocaleDateString() %>
+  </p>
+  <p><%= post.content.length > 150 ? post.content.substring(0, 150) + '...' : post.content %></p>
+  <a class="read-more" href="/posts/<%= post._id %>">Read more &rarr;</a>
+</article>

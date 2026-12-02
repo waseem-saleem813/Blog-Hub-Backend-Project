@@ -1,0 +1,27 @@
+<%#
+  Use:  include('../partials/pagination', { baseUrl: '/posts' })
+  Needs: pagination = { page, totalPages }   (optional: q for search)
+%>
+<% if (typeof pagination !== 'undefined' && pagination && pagination.totalPages > 1) {
+     const qs    = (typeof q !== 'undefined' && q) ? '&q=' + encodeURIComponent(q) : '';
+     const start = Math.max(1, pagination.page - 2);
+     const end   = Math.min(pagination.totalPages, pagination.page + 2);
+%>
+  <nav class="pagination" aria-label="Pagination">
+    <% if (pagination.page > 1) { %>
+      <a href="<%= baseUrl %>?page=<%= pagination.page - 1 %><%= qs %>">&laquo; Prev</a>
+    <% } %>
+
+    <% for (let i = start; i <= end; i++) { %>
+      <% if (i === pagination.page) { %>
+        <span class="current"><%= i %></span>
+      <% } else { %>
+        <a href="<%= baseUrl %>?page=<%= i %><%= qs %>"><%= i %></a>
+      <% } %>
+    <% } %>
+
+    <% if (pagination.page < pagination.totalPages) { %>
+      <a href="<%= baseUrl %>?page=<%= pagination.page + 1 %><%= qs %>">Next &raquo;</a>
+    <% } %>
+  </nav>
+<% } %>

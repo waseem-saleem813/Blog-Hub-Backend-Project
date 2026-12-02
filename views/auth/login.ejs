@@ -1,0 +1,21 @@
+<%- include('../partials/header', { title: 'Login' }) %>
+<% const o = (typeof old !== 'undefined' && old) ? old : {}; %>
+
+<section class="card narrow">
+  <h1>Welcome back</h1>
+  <%- include('../partials/errors') %>
+
+  <form action="/auth/login" method="POST" novalidate>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="<%= o.email || '' %>">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+
+    <button class="btn" type="submit">Login</button>
+  </form>
+
+  <p class="muted">New here? <a href="/auth/register">Create an account</a></p>
+</section>
+
+<%- include('../partials/footer') %>

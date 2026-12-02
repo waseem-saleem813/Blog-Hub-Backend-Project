@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: 'My Posts' }) %>
+
+<div class="page-head">
+  <h1>My Posts</h1>
+  <a class="btn" href="/posts/new">+ New Post</a>
+</div>
+
+<% if (posts.length === 0) { %>
+  <div class="card empty"><p>Aap ne abhi tak koi post nahi likhi.</p></div>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Title</th><th>Category</th><th>Date</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% posts.forEach(function (post) { %>
+          <tr>
+            <td><a href="/posts/<%= post._id %>"><%= post.title %></a></td>
+            <td><span class="badge"><%= post.category %></span></td>
+            <td><%= new Date(post.createdAt).toLocaleDateString() %></td>
+            <td class="row-actions">
+              <a class="btn btn-small" href="/posts/<%= post._id %>/edit">Edit</a>
+              <form action="/posts/<%= post._id %>/delete" method="POST" class="inline-form"
+                    onsubmit="return confirm('Delete this post?')">
+                <button class="btn btn-small btn-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <%- include('../partials/pagination', { baseUrl: '/posts/mine' }) %>
+<% } %>
+
+<%- include('../partials/footer') %>

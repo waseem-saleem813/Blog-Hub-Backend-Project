@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: post.title }) %>
+<% const isOwner = currentUser && post.author && String(post.author._id) === String(currentUser.id); %>
+
+<article class="card post">
+  <span class="badge"><%= post.category %></span>
+  <h1><%= post.title %></h1>
+  <p class="meta">
+    By <strong><%= post.author ? post.author.username : 'Unknown' %></strong>
+    &middot; <%= new Date(post.createdAt).toLocaleDateString() %>
+  </p>
+
+  <div class="post-body"><%= post.content %></div>
+
+  <% if (isOwner) { %>
+    <div class="actions">
+      <a class="btn" href="/posts/<%= post._id %>/edit">Edit</a>
+      <form action="/posts/<%= post._id %>/delete" method="POST" class="inline-form"
+            onsubmit="return confirm('Is post ko delete karna hai?')">
+        <button class="btn btn-danger" type="submit">Delete</button>
+      </form>
+    </div>
+  <% } %>
+</article>
+
+<p><a href="/posts">&larr; Back to all posts</a></p>
+
+<%- include('../partials/footer') %>
