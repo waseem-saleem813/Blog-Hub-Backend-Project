@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema(
+const postSchema = new mongoose.Schema(
   {
     title: {
       type: String,
@@ -14,8 +14,8 @@ const userSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: [Tech, Life, Education, Other],
-      default: Other,
+      enum: ["Tech", "Life", "Education", "Other"],
+      default: "Other",
     },
     author: {
       type: mongoose.Schema.Types.ObjectId,
@@ -28,4 +28,4 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-export const user = mongoose.model("user", userSchema);
+export const post = mongoose.model("post", postSchema);
