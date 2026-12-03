@@ -48,4 +48,16 @@ const registerValidator = [
     }),
 ];
 
+
+
+export const loginValidator = [
+  body("email")
+    .trim()
+    .notEmpty().withMessage("Email zaroori hai")
+    .isEmail().withMessage("Email sahi nahi hai"),
+
+  body("password")
+    .notEmpty().withMessage("Password zaroori hai"),
+];
+
 export { registerValidator, validationResult };
