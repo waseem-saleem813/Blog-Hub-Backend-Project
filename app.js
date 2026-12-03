@@ -7,7 +7,8 @@ import postRouter from "./routes/post.routes.js";
 const app = express();
 
 app.set("view engine", "ejs");
-express.urlencoded({ extended: true });
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(express.static("public"));
 
 // Session middleware 
