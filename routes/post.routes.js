@@ -1,4 +1,5 @@
 import express from "express";
+import { isLoggedIn } from "../middleware/auth.js";
 let router = express.Router();
 
 router.get("/", (req, res) => {
@@ -10,7 +11,7 @@ router.get("/posts", (req, res) => {
 });
 
 
-router.get("/posts/new", (req, res) => {
+router.get("/posts/new", isLoggedIn, (req, res) => {
   res.render("posts/new");
 });
 
@@ -18,7 +19,7 @@ router.post("/posts", (req, res) => {
   res.redirect("/posts/:id");
 });
 
-router.get("/posts/mine", (req, res) => {
+router.get("/posts/mine", isLoggedIn, (req, res) => {
   res.render("posts/my-posts");
 });
 
@@ -26,15 +27,15 @@ router.get("/posts/:id", (req, res) => {
   res.render("posts/show");
 });
 
-router.get("/posts/:id/edit ", (req, res) => {
+router.get("/posts/:id/edit ", isLoggedIn, (req, res) => {
   res.render("posts/edit");
 });
 
-router.post("/posts/:id/update", (req, res) => {
+router.post("/posts/:id/update", isLoggedIn, (req, res) => {
   res.redirect("/posts/:id");
 });
 
-router.post("/posts/:id/delete", (req, res) => {
+router.post("/posts/:id/delete", isLoggedIn, (req, res) => {
   res.render("/posts/mine");
 });
 

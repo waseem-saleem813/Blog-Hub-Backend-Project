@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import session, { Session } from "express-session";
+import session from "express-session";
 import MongoStore from "connect-mongo";
 import authRouter from "./routes/auth.routes.js";
 import postRouter from "./routes/post.routes.js";

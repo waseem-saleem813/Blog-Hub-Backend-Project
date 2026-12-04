@@ -4,16 +4,17 @@ import {
   loginValidator,
 } from "../validators/auth.validator.js";
 import { validationResult } from "express-validator";
+import { isGuest, isLoggedIn } from "../middleware/auth.js";
 import bcrypt from "bcryptjs";
 import { user } from "../models/user.model.js";
 
 const router = express.Router();
 
-router.get("/register", (req, res) => {
+router.get("/register", isGuest, (req, res) => {
   res.render("auth/register", { errors: [], old: {} });
 });
 
-router.post("/register", registerValidator, async (req, res, next) => {
+router.post("/register", isGuest, registerValidator, async (req, res, next) => {
   try {
     const error = validationResult(req);
     if (!error.isEmpty()) {
@@ -32,11 +33,11 @@ router.post("/register", registerValidator, async (req, res, next) => {
   }
 });
 
-router.get("/login", (req, res) => {
+router.get("/login",isGuest, (req, res) => {
   res.render("auth/login");
 });
 
-router.post("/login", loginValidator, async (req, res, next) => {
+router.post("/login", isGuest, loginValidator, async (req, res, next) => {
   try {
     const error = validationResult(req);
     if (!error.isEmpty()) {
@@ -65,7 +66,7 @@ router.post("/login", loginValidator, async (req, res, next) => {
   }
 });
 
-router.post("/logout", (req, res, next) => {
+router.post("/logout", isLoggedIn, (req, res, next) => {
   req.session.destroy((err) => {
     if (err) return next(err);
     res.clearCookie("connect.sid");
