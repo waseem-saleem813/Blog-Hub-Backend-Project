@@ -8,16 +8,16 @@
   </form>
 </div>
 
-<%# if (posts.length === 0) { %>
+<% if (posts.length === 0) { %>
   <div class="card empty">
-    <p>Koi post nahi mili.</p>
-    <%# if (currentUser) { %><a class="btn" href="/posts/new">Write the first post</a><%# } %>
+    <p>Can't posted active.</p>
+    <% if (currentUser) { %><a class="btn" href="/posts/new">Write the first post</a><% } %>
   </div>
-<%# } else { %>
-  <%# posts.forEach(function (post) { %>
-    <%#- include('../partials/post-card', { post: post }) %>
-  <%# }) %>
+<% } else { %>
+  <% posts.forEach(function (post) { %>
+    <%- include('../partials/post-card', { post: post }) %>
+  <% }) %>
   <%- include('../partials/pagination', { baseUrl: '/posts' }) %>
-<%# } %>
+<% } %>
 
 <%- include('../partials/footer') %>

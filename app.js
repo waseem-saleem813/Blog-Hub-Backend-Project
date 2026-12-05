@@ -34,7 +34,7 @@ app.use((req, res, next) => {
 
 // Routes
 app.use("/auth", authRouter);
-app.use("/", postRouter);
+app.use("/posts", postRouter);
 
 // 404 handler
 app.use((req, res) => {

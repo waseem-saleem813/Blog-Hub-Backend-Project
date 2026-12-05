@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+import mongoosePaginate from "mongoose-paginate-v2";
+
 
 const postSchema = new mongoose.Schema(
   {
@@ -28,4 +30,5 @@ const postSchema = new mongoose.Schema(
   },
 );
 
+postSchema.plugin(mongoosePaginate);
 export const post = mongoose.model("post", postSchema);
