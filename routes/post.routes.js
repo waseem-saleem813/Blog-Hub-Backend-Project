@@ -5,18 +5,27 @@ import { postValidator } from "../validators/post.validator.js";
 import { post } from "../models/post.model.js";
 
 const router = express.Router();
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-// GET /posts  (Phase 7 mein asli banega)
 router.get("/", async (req, res, next) => {
-   try {
-    const page = Math.max(1, parseInt(req.query.page) || 1);
+  try {
+    const q = typeof req.query.q === "string"
+  ? req.query.q.trim()
+  : "";
+    const filter = q
+      ? { title: { $regex: escapeRegex(q), $options: "i" } }
+      : {};
 
-    const result = await post.paginate({}, {
-      page,
-      limit: 5,
-      sort: { createdAt: -1 },
-      populate: { path: "author", select: "username" },
-    });
+    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const result = await post.paginate(
+      filter,
+      {
+        page,
+        limit: 5,
+        sort: { createdAt: -1 },
+        populate: { path: "author", select: "username" },
+      },
+    );
 
     res.render("posts/index", {
       posts: result.docs,
@@ -25,6 +34,7 @@ router.get("/", async (req, res, next) => {
         totalPages: result.totalPages,
         total: result.totalDocs,
       },
+      q
     });
   } catch (err) {
     next(err);
@@ -64,7 +74,7 @@ router.post("/", isLoggedIn, postValidator, async (req, res, next) => {
 
 // GET /posts/mine  (Phase 7 mein asli banega)
 router.get("/mine", isLoggedIn, (req, res) => {
-  res.send("my posts");
+  res.render("posts/my-posts")
 });
 
 // GET /posts/:id
