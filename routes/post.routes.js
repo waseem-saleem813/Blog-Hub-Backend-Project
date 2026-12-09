@@ -191,8 +191,37 @@ router.post(
   },
 );
 
-router.post("/:id/delete", isLoggedIn, (req, res) => {
-  res.redirect("/posts/mine");
-});
+router.post(
+  "/:id/delete",
+  isLoggedIn,
+  param("id").isMongoId(),
+  async (req, res, next) => {
+    try {
+      const errors = validationResult(req);
+
+      if (!errors.isEmpty()) {
+        return res.status(404).render("404");
+      }
+
+      const foundPost = await post.findById(req.params.id);
+
+      if (!foundPost) {
+        return res.status(404).render("404");
+      }
+
+      const isAuthor = foundPost.author.equals(req.session.user.id);
+
+      if (!isAuthor) {
+        return res.status(404).render("404");
+      }
+
+      await foundPost.deleteOne();
+      req.session.success = "Post successfully deleted"
+      res.redirect("/posts/mine");
+    } catch (err) {
+      next(err);
+    }
+  },
+);
 
 export default router;
