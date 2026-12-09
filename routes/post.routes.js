@@ -216,7 +216,7 @@ router.post(
       }
 
       await foundPost.deleteOne();
-      req.session.success = "Post successfully deleted"
+      req.session.success = "Post successfully deleted";
       res.redirect("/posts/mine");
     } catch (err) {
       next(err);
