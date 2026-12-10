@@ -22,6 +22,10 @@ router.get("/", async (req, res, next) => {
       populate: { path: "author", select: "username" },
     });
 
+    if(page > result.totalPages){
+      return res.status(404).render("404")
+    }
+
     res.render("posts/index", {
       posts: result.docs,
       pagination: {
@@ -78,6 +82,10 @@ router.get("/mine", isLoggedIn, async (req, res, next) => {
       limit: 5,
       sort: { createdAt: -1 },
     });
+    
+    if(page > result.totalPages  ){
+      return res.status(404).render("404")
+    }
     res.render("posts/my-posts", {
       posts: result.docs,
       pagination: {

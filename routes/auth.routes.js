@@ -60,6 +60,7 @@ router.post("/login", isGuest, loginValidator, async (req, res, next) => {
     }
 
     req.session.user = { id: foundUser._id, username: foundUser.username };
+    req.session.success = "Login successfully"
     res.redirect("/posts");
   } catch (err) {
     next(err);
