@@ -94,6 +94,7 @@ router.get("/mine", isLoggedIn, async (req, res, next) => {
         total: result.totalDocs,
       },
     });
+    
   } catch (err) {
     next(err);
   }
