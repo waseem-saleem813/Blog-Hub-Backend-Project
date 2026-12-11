@@ -29,7 +29,19 @@ router.post("/register", isGuest, registerValidator, async (req, res, next) => {
     req.session.success = "Account successfuly";
     res.redirect("/auth/login");
   } catch (err) {
-    next(err);
+    if(err.code === 11000 && err.keyPattern.username === 1){
+      res.status(400).render("auth/register", {
+        errors: [{msg: "username already exists!"}],
+        old: req.body
+      })
+    } else if (err.code === 11000 && err.keyPattern.email === 1) {
+      res.status(400).render("auth/register", {
+        errors: [{msg: "email already exists!"}],
+        old: req.body
+      })
+    } else{
+      next(err);
+    }
   }
 });
 
