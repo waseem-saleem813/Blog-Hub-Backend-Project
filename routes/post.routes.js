@@ -3,6 +3,7 @@ import { param, validationResult } from "express-validator";
 import { isLoggedIn } from "../middleware/auth.js";
 import { postValidator } from "../validators/post.validator.js";
 import { post } from "../models/post.model.js";
+import { loadOwnedPost } from "../middleware/post.js";
 
 const router = express.Router();
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -22,8 +23,8 @@ router.get("/", async (req, res, next) => {
       populate: { path: "author", select: "username" },
     });
 
-    if(page > result.totalPages){
-      return res.status(404).render("404")
+    if (page > result.totalPages) {
+      return res.status(404).render("404");
     }
 
     res.render("posts/index", {
@@ -82,9 +83,9 @@ router.get("/mine", isLoggedIn, async (req, res, next) => {
       limit: 5,
       sort: { createdAt: -1 },
     });
-    
-    if(page > result.totalPages  ){
-      return res.status(404).render("404")
+
+    if (page > result.totalPages) {
+      return res.status(404).render("404");
     }
     res.render("posts/my-posts", {
       posts: result.docs,
@@ -94,7 +95,6 @@ router.get("/mine", isLoggedIn, async (req, res, next) => {
         total: result.totalDocs,
       },
     });
-    
   } catch (err) {
     next(err);
   }
@@ -122,32 +122,14 @@ router.get("/:id", param("id").isMongoId(), async (req, res, next) => {
 });
 
 // Phase 8 mein asli banen ge (abhi placeholder)
-router.get(
-  "/:id/edit",
-  isLoggedIn,
-  param("id").isMongoId(),
-  async (req, res, next) => {
+router.get("/:id/edit", isLoggedIn, param("id").isMongoId(), loadOwnedPost, async (req, res, next) => {
     try {
-      const errors = validationResult(req);
-      if (!errors.isEmpty()) {
-        return res.status(404).render("404");
-      }
-
-      const foundPost = await post.findById(req.params.id);
-
-      if (!foundPost) {
-        return res.status(404).render("404");
-      }
-
-      if (req.session.user.id.toString() === foundPost.author.toString()) {
-        res.render("posts/edit", {
-          post: foundPost,
-          errors: [],
-          old: {},
-        });
-      } else {
-        return res.status(404).render("404");
-      }
+      const foundPost = req.foundPost;
+      res.render("posts/edit", {
+        post: foundPost,
+        errors: [],
+        old: {},
+      });
     } catch (err) {
       next(err);
     }
