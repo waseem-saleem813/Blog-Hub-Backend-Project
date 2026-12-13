@@ -122,7 +122,12 @@ router.get("/:id", param("id").isMongoId(), async (req, res, next) => {
 });
 
 // Phase 8 mein asli banen ge (abhi placeholder)
-router.get("/:id/edit", isLoggedIn, param("id").isMongoId(), loadOwnedPost, async (req, res, next) => {
+router.get(
+  "/:id/edit",
+  isLoggedIn,
+  param("id").isMongoId(),
+  loadOwnedPost,
+  async (req, res, next) => {
     try {
       const foundPost = req.foundPost;
       res.render("posts/edit", {
@@ -186,26 +191,10 @@ router.post(
   "/:id/delete",
   isLoggedIn,
   param("id").isMongoId(),
+  loadOwnedPost,
   async (req, res, next) => {
     try {
-      const errors = validationResult(req);
-
-      if (!errors.isEmpty()) {
-        return res.status(404).render("404");
-      }
-
-      const foundPost = await post.findById(req.params.id);
-
-      if (!foundPost) {
-        return res.status(404).render("404");
-      }
-
-      const isAuthor = foundPost.author.equals(req.session.user.id);
-
-      if (!isAuthor) {
-        return res.status(404).render("404");
-      }
-
+      const foundPost = req.foundPost;
       await foundPost.deleteOne();
       req.session.success = "Post successfully deleted";
       res.redirect("/posts/mine");
