@@ -127,7 +127,20 @@ bloghub/
 
 ## Screenshots
 
-[Add screenshots here: register page, all posts, my posts, edit post]
+### Register
+![Register page](screenshots/register.png)
+
+### All Posts
+![All posts with pagination](screenshots/all-posts.png)
+
+### My Posts
+![My posts dashboard](screenshots/my-posts.png)
+
+### show Post
+![Edit post form](screenshots/show-post.png)
+
+### Edit Post
+![Edit post form](screenshots/edit-post.png)
 
 ## What I learned
 
